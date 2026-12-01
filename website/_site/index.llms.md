@@ -6,7 +6,7 @@ This is a static website documenting the policies and guidelines for public Gith
 
 NW-PaGe Github policies
 
-- [Checklist](policies/quickstart.qmd)
+- [Checklist](policies/checklist.llms.md)
 - [Repo Security Rules](policies/security.llms.md)
 - [GitHub setup](policies/gh_setup.llms.md)
 - [Collaboration guide](policies/gh_collab_tutorial.llms.md)
@@ -23,6 +23,7 @@ NW-PaGe Github repo tutorials
 - [Github and Quarto Templates](tools/templates.llms.md)
 - [Git Basics](tools/git.qmd)
 - [Repo Documentation/Github Pages and Quarto](tools/how_to.llms.md)
+- [Create & deploy containers](tools/containers.llms.md)
 
 ## Next steps
 

@@ -606,20 +606,6 @@
     ]
   },
   {
-    "objectID": "get-started.html",
-    "href": "get-started.html",
-    "title": "Get started",
-    "section": "",
-    "text": "This page shows how to install My project. Replace the steps with the steps for your project."
-  },
-  {
-    "objectID": "get-started.html#next-steps",
-    "href": "get-started.html#next-steps",
-    "title": "Get started",
-    "section": "Next steps",
-    "text": "Next steps\nRead the configuration guide to change the options of the project."
-  },
-  {
     "objectID": "policies/checklist.html",
     "href": "policies/checklist.html",
     "title": "Checklist",
@@ -1158,6 +1144,66 @@
       "Home",
       "Tutorials",
       "Virtual Environments"
+    ]
+  },
+  {
+    "objectID": "tools/containers.html",
+    "href": "tools/containers.html",
+    "title": "Create & Deploy Containers",
+    "section": "",
+    "text": "Create containers using Podman\nDeploy the containers to GitHub Container Registry\nUse the containers to build compute in Databricks",
+    "crumbs": [
+      "Home",
+      "Tutorials",
+      "Create & Deploy Containers"
+    ]
+  },
+  {
+    "objectID": "tools/containers.html#outline",
+    "href": "tools/containers.html#outline",
+    "title": "Create & Deploy Containers",
+    "section": "",
+    "text": "Create containers using Podman\nDeploy the containers to GitHub Container Registry\nUse the containers to build compute in Databricks",
+    "crumbs": [
+      "Home",
+      "Tutorials",
+      "Create & Deploy Containers"
+    ]
+  },
+  {
+    "objectID": "tools/containers.html#create-a-container",
+    "href": "tools/containers.html#create-a-container",
+    "title": "Create & Deploy Containers",
+    "section": "Create a Container",
+    "text": "Create a Container\nTo create a container, it’s common to use Docker or Podman. I’m using Podman in WSL2 (Windows Subsystem for Linux, you should be able to install it in Windows) because Windows has always given me issues with Docker. WSL2 runs linux out of a terminal, so it’s way easier to just build a container there.\n\n1: Create a Dockerfile\nA Dockerfile is a blueprint for Podman or Docker to create a container. You install software here. There are many options, but I only use a few basic ones to install the software I need. See docker docs for more.\nWhen you have WSL2 installed, open an Ubuntu terminal.\nCreate a folder:\n\n\nTerminal\n\nmkdir container && cd container\n\nCreate a file called Dockerfile\n\n\nTerminal\n\ntouch Dockerfile\n\nUse nano or vim to edit the file.\n\n\nTerminal\n\nnano Dockerfile\n\nYou may also need to install podman with\n\n\nTerminal\n\nsudo apt update && sudo apt install podman\n\n\n\n2: Edit the Dockerfile\nIf you are going to use the container in Databricks, choose a pre-existing Docker image from Databricks to base your container off of, and then match the version to your compute version in Databricks.\nGo into Databricks Compute to see a list of runtimes:\n\nFor example, if your compute uses the 18.3 LTS runtime, use that in your Dockerfile like the first line below:\n\n\nDockerfile\n\nFROM databricksruntime/standard:18.3-LTS\n\n# Install uv\nCOPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/\n\n# Install Python dependencies\nRUN uv pip install \\\n    --python /databricks/python3/bin/python \\\n    --no-cache \\\n    \"databricks-sdk&gt;=0.113.0\" \\\n    \"duckdb&gt;=1.5.3\" \\\n    \"polars&gt;=1.32.3\" \\\n    \"pyarrow&gt;=21.0.0\" \\\n    \"pycap&gt;=2.7.0\" \\\n    \"pyyaml&gt;=6.0.2\" \\\n    \"sparkpl&gt;=2.0.1\" \\\n    \"wadoh-raccoon&gt;=0.4.3\" \\\n    \"wadoh-subtyping&gt;=0.4.0\"\n\n\n\n\n\n\n\nNote\n\n\n\nI’ve found that 18 LTS works with 18.3 LTS.\n\n\nNote, you can put exact packages here. You can also COPY files from your renv.lock and make the dockerfile restore from your machine instead of manually writing out every single file that you need. I’ll post more on that in the future.\n\n\n3: Create an Image\nAn image is a built snapshot of the software you specified in the Dockerfile. You can run the image to create a container.\n\nCreate a private image. First log into github in the terminal - You need a token to do this.\n\nGo into Developer Settings &gt; Tokens (classic) and create a classic token with write:packages checked. Leave this token open because we will imput it into Databricks at the end as well\n\nNow log into github container registry with your username and the token:\n\n\nTerminal\n\npodman login ghcr.io\n\n\nBuild the image. Put it in doh-epi-coders/name-of-your-container\n\n\n\nTerminal\n\npodman build -t ghcr.io/doh-epi-coders/respnet-subtyping:latest .\n\n\nPush the image to GitHub Container Registry in the DOH-EPI-Coder’s org\n\n\n\nTerminal\n\npodman push ghcr.io/doh-epi-coders/respnet-subtyping:latest",
+    "crumbs": [
+      "Home",
+      "Tutorials",
+      "Create & Deploy Containers"
+    ]
+  },
+  {
+    "objectID": "tools/containers.html#view-your-container",
+    "href": "tools/containers.html#view-your-container",
+    "title": "Create & Deploy Containers",
+    "section": "View your container",
+    "text": "View your container\nYou can find your container in the DOH-EPI-Coders GitHub Org under Packages.\nNow your packages should be installed every time you run your compute. You should not need to install anything yourself. If you do, something went wrong.",
+    "crumbs": [
+      "Home",
+      "Tutorials",
+      "Create & Deploy Containers"
+    ]
+  },
+  {
+    "objectID": "tools/containers.html#create-databricks-compute-with-the-container",
+    "href": "tools/containers.html#create-databricks-compute-with-the-container",
+    "title": "Create & Deploy Containers",
+    "section": "Create Databricks Compute with the Container",
+    "text": "Create Databricks Compute with the Container\n\nEdit your compute like normal and match the runtime:\n\n\n\nIn the Advanced Section, click Docker and check Use your own Docker container\ninput the URL to your private container in DOH-EPI-Coders ghcr.io/doh-epi-coders/respnet-subtyping:latest\nAuthenticate it\n\nSince it’s a private container, input your GitHub username and you need a GitHub token. The token needs to be a classic token, and needs to have read:package privileges. Leave everything else blank for the token.",
+    "crumbs": [
+      "Home",
+      "Tutorials",
+      "Create & Deploy Containers"
     ]
   }
 ]

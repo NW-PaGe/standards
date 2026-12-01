@@ -38,6 +38,7 @@ NW-PaGe Github repo tutorials
 - [Github and Quarto Templates](tools/templates.qmd)
 - [Git Basics](tools/git.qmd)
 - [Repo Documentation/Github Pages and Quarto](tools/how_to.qmd)
+- [Create & deploy containers](tools/containers.qmd)
 
 :::
 :::

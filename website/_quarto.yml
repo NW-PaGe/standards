@@ -35,6 +35,7 @@ website:
           - tools/templates.qmd
           - tools/how_to.qmd
           - tools/newrepo.qmd
+          - tools/containers.qmd
       - reference.qmd
 
 brand: _brand.yml
