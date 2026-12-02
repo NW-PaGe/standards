@@ -14,7 +14,7 @@ Sunday, the 9th of April, 2023
 
 Modified
 
-Tuesday, the 1st of December, 2026
+Wednesday, the 2nd of December, 2026
 
 ## Objectives
 

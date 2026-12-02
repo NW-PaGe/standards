@@ -16,7 +16,7 @@ Tuesday, the 1st of December, 2026
 
 Modified
 
-Tuesday, the 1st of December, 2026
+Wednesday, the 2nd of December, 2026
 
 ## Outline
 
@@ -28,35 +28,47 @@ Tuesday, the 1st of December, 2026
 
 To create a container, it’s common to use Docker or Podman. I’m using Podman in WSL2 (Windows Subsystem for Linux, you should be able to install it in Windows) because Windows has always given me issues with Docker. WSL2 runs linux out of a terminal, so it’s way easier to just build a container there.
 
-### 1: Create a Dockerfile
+### 1: Set up a Dockerfile
 
 A Dockerfile is a blueprint for Podman or Docker to create a container. You install software here. There are many options, but I only use a few basic ones to install the software I need. See [docker docs](https://docs.docker.com/learn/content/write-your-first-dockerfile/) for more.
 
 When you have WSL2 installed, open an Ubuntu terminal.
 
-Create a folder:
+- Install podman
+
+``` bash
+sudo apt update && sudo apt install podman
+```
+
+- Create a folder:
 
 ``` bash
 mkdir container && cd container
 ```
 
-Create a file called `Dockerfile`
+- Create a file called `Dockerfile`
 
 ``` bash
 touch Dockerfile
 ```
 
-Use `nano` or `vim` to edit the file.
+- Use `nano` or `vim` to edit the file.
+
+## nano
 
 ``` bash
 nano Dockerfile
 ```
 
-You may also need to install podman with
+## vim
 
 ``` bash
-sudo apt update && sudo apt install podman
+vim Dockerfile
 ```
+
+> **TIP:**
+>
+> To type in vim, press “i” for interactive mode, then when you’re done editing press “esc” and “:wq” for write and quit. If you get stuck, press “esc” then type “:q!” and enter to quit the program and go back to a terminal
 
 ### 2: Edit the Dockerfile
 
